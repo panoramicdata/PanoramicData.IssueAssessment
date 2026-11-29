@@ -146,6 +146,12 @@ Evidence section (`TicketContract`). Both have weight 6 and a mandatory cap of 0
 whose resolution is anything other than Fixed or Done. Documentation and Certifications accept a justified
 `No documentation change: <reason>` or `No certification question: <reason>` line in place of the item.
 
+An `MS` bug's summary must read `<Component>: <subject> should (not) <behaviour>` (`BugSummary`, weight 6, mandatory cap
+0.79), so it states the required behaviour rather than an observation that reads like a requirement:
+`Reports: Export page lists hidden columns` becomes `Reports: Export page should not list hidden columns`. A summary
+with an affirmative should or must followed by defect wording, such as "should show a blank page", scores 60 with a
+warning and no cap.
+
 `BuiltInRubrics.PanoramicDataTicketQualityJson` returns its JSON, a good starting point for your own.
 
 ### Writing a rubric
