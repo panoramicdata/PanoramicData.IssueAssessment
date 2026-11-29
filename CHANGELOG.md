@@ -25,6 +25,13 @@ the new checks apply.
   label line such as `*MUST*` or `MUST:`. Only capitals count. From Ready for Test onwards
   the ticket needs an `h2. Verification Evidence` section (optionally marked "(Retrospective)") with a criterion table,
   a Reachability block, a Not covered block and a Suggested QA route of A to D.
+- Built-in ticket-quality rubric: MS-only `BugSummary` assessment for Bugs and Defects, weight 6, mandatory cap 0.79.
+  The summary must start with a component label and a colon and contain should, must or shall, so it reads
+  `<Component>: <subject> should (not) <behaviour>`. "Lists hidden columns", "does not work" and "will not run" fail:
+  they describe the defect and read like a requirement. Negated modals (should not, shouldn't, must never) pass. An
+  affirmative modal followed by defect wording ("should show a blank page") scores 60 with a warning and does not cap,
+  unless the summary also says what is wanted instead (", not", "instead of", "rather than"). The rules match
+  PanoramicData.Skills' Jira create and rename gate, checked on 6,030 real summaries with no disagreement.
 - New condition type `fieldsDiffer` and new measure `criteriaClassification`, for rubrics that need them.
 - `markdownSyntax` measure and `MarkdownSyntax.Constructs`: the Markdown in a description that Jira's wiki markup
   renders wrongly (an ATX heading, a backtick code span or fence, double-asterisk bold, a Markdown link, a table

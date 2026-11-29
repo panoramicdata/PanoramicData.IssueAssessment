@@ -432,6 +432,23 @@
           }
         },
         {
+          "name": "BugSummary",
+          "description": "MS bug summaries read '<Component>: <subject> should (not) <behaviour>', so a reader sees the required behaviour rather than an observation that could be mistaken for a requirement.",
+          "weight": 6,
+          "appliesWhen": { "type": "all", "conditions": [ { "type": "ref", "name": "isMs" }, { "type": "ref", "name": "isBug" } ] },
+          "definition": {
+            "type": "tiered",
+            "tiers": [
+              { "when": { "type": "not", "condition": { "type": "textMatches", "source": { "paths": [ "$.title" ] }, "patterns": [ "^\\s*[^:\\[\\]]{1,100}:\\s+" ] } }, "score": 0, "finding": "✗ Bug Summary: No leading component label", "recommendation": "Start the summary with the component and a colon, then say what should or should not happen, for example 'Reports: Export page should not list hidden columns'" },
+              { "when": { "type": "textMatches", "source": { "paths": [ "$.title" ] }, "patterns": [ "(?i)\\b(?:should|must|shall)\\s*(?:n[o'\\u2019]?t|never)\\b" ] }, "score": 100, "finding": "✓ Bug Summary: States what should not happen" },
+              { "when": { "type": "not", "condition": { "type": "textMatches", "source": { "paths": [ "$.title" ] }, "patterns": [ "(?i)\\b(?:should|must|shall)\\b" ] } }, "score": 0, "finding": "✗ Bug Summary: States the defect, not the required behaviour", "recommendation": "Rewrite it as '<Component>: <subject> should (not) <behaviour>', so 'Reports: Export page lists hidden columns' becomes 'Reports: Export page should not list hidden columns'" },
+              { "when": { "type": "textMatches", "source": { "paths": [ "$.title" ] }, "patterns": [ "(?i)\\b(?:should|must|shall)\\b.*(?:,\\s*not\\b|\\binstead of\\b|\\brather than\\b)" ] }, "score": 100, "finding": "✓ Bug Summary: States the required behaviour" },
+              { "when": { "type": "textMatches", "source": { "paths": [ "$.title" ] }, "patterns": [ "(?i)\\b(?:should|must|shall)\\b.*?(?<![\\w-])(?:fail|fails|failing|failure|error|errors|exception|crash|crashes|hang|hangs|timeout|timing out|timed out|stale|blank|empty|missing|broken|wrong|incorrect|invalid|ambiguous|misleading|duplicate|duplicated|unable|null|nan|undefined|0-byte|zero-byte|truncated|garbled|corrupt|corrupted|silently|unexpected|unhandled|lost|ignored|stuck|mismatch|not found|no results|nothing|infinite|leak|leaks|slow|unresponsive)(?![\\w-])" ] }, "score": 60, "finding": "⚠ Bug Summary: An affirmative should or must asks for defect wording", "recommendation": "Read the summary literally: if it describes the defect rather than the behaviour wanted, change 'should' to 'should not'" },
+              { "score": 100, "finding": "✓ Bug Summary: States the required behaviour" }
+            ]
+          }
+        },
+        {
           "name": "TicketContract",
           "description": "MS acceptance criteria are classified MUST, SHOULD or MAY, with at least one MUST, and from Ready for Test on a Verification Evidence section says how each MUST was verified.",
           "weight": 6,
@@ -721,6 +738,12 @@
           { "type": "any", "conditions": [ { "type": "assessmentScore", "assessment": "ReleaseNotes", "lessThan": 100 }, { "type": "assessmentScore", "assessment": "EpicReleaseNotes", "lessThan": 100 } ] }
         ]
       }
+    },
+    {
+      "name": "Bug summary",
+      "group": "mandatory",
+      "cap": 0.79,
+      "when": { "type": "assessmentScore", "assessment": "BugSummary", "lessThan": 50 }
     },
     {
       "name": "Ticket contract",
